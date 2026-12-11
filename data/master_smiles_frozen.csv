@@ -1,0 +1,16 @@
+pid,name,smiles,formula,n_stereo,n_methyl_ether,status
+P01,Cellulose,CO[C@@H]1O[C@H](CO)[C@@H](O[C@@H]2O[C@H](CO)[C@@H](OC)[C@H](O)[C@H]2O)[C@H](O)[C@H]1O,C14H26O11,10,2,VERIFIED_PILOT
+P02,Amylose,CO[C@@H]1O[C@H](CO)[C@@H](O[C@H]2O[C@H](CO)[C@@H](OC)[C@H](O)[C@H]2O)[C@H](O)[C@H]1O,C14H26O11,10,2,VERIFIED_PILOT
+P13,6-O-Methylcellulose,COC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](O)[C@H](OC)O[C@@H]2COC)[C@H](O)[C@@H](O)[C@@H]1OC,C16H30O11,10,4,VERIFIED_PILOT
+P25,Cellulose triacetate,CO[C@@H]1O[C@H](COC(C)=O)[C@@H](O[C@@H]2O[C@H](COC(C)=O)[C@@H](OC)[C@H](OC(C)=O)[C@H]2OC(C)=O)[C@H](OC(C)=O)[C@H]1OC(C)=O,C26H38O17,10,2,VERIFIED_PILOT
+P36,Amylose triacetate,CO[C@@H]1O[C@H](COC(C)=O)[C@@H](O[C@H]2O[C@H](COC(C)=O)[C@@H](OC)[C@H](OC(C)=O)[C@H]2OC(C)=O)[C@H](OC(C)=O)[C@H]1OC(C)=O,C26H38O17,10,2,VERIFIED_PILOT
+P03,Dextran,CO[C@@H]1O[C@H](CO[C@H]2O[C@H](COC)[C@@H](O)[C@H](O)[C@H]2O)[C@@H](O)[C@H](O)[C@H]1O,C14H26O11,10,2,LIT_CHECKED
+P04,Curdlan,CO[C@@H]1O[C@H](CO)[C@@H](O)[C@H](O[C@@H]2O[C@H](CO)[C@@H](O)[C@H](OC)[C@H]2O)[C@H]1O,C14H26O11,10,2,LIT_CHECKED
+P06,beta-Mannan,CO[C@@H]1O[C@H](CO)[C@@H](O[C@@H]2O[C@H](CO)[C@@H](OC)[C@H](O)[C@@H]2O)[C@H](O)[C@@H]1O,C14H26O11,10,2,LIT_CHECKED
+P08,beta-Xylan,CO[C@@H]1OC[C@@H](O[C@@H]2OC[C@@H](OC)[C@H](O)[C@H]2O)[C@H](O)[C@H]1O,C12H22O9,8,2,LIT_CHECKED
+P09,Chitin,CO[C@@H]1O[C@H](CO)[C@@H](O[C@@H]2O[C@H](CO)[C@@H](OC)[C@H](O)[C@H]2NC(C)=O)[C@H](O)[C@H]1NC(C)=O,C18H32N2O11,10,2,LIT_CHECKED
+P17,Tri-O-methylcellulose,CO[C@@H]1O[C@H](COC)[C@@H](O[C@@H]2O[C@H](COC)[C@@H](OC)[C@H](OC)[C@H]2OC)[C@H](OC)[C@H]1OC,C20H38O11,10,8,LIT_CHECKED
+P26,Cellulose tripropionate,CO[C@@H]1O[C@H](COC(CC)=O)[C@@H](O[C@@H]2O[C@H](COC(CC)=O)[C@@H](OC)[C@H](OC(CC)=O)[C@H]2OC(CC)=O)[C@H](OC(CC)=O)[C@H]1OC(CC)=O,C32H50O17,10,2,LIT_CHECKED
+P30,6-O-Hydroxyethylcellulose,CO[C@@H]1O[C@H](COCCO)[C@@H](O[C@@H]2O[C@H](COCCO)[C@@H](OC)[C@H](O)[C@H]2O)[C@H](O)[C@H]1O,C18H34O13,10,2,LIT_CHECKED
+P33,H-form carboxymethylcellulose,CO[C@@H]1O[C@H](COCC(=O)O)[C@@H](O[C@@H]2O[C@H](COCC(=O)O)[C@@H](OC)[C@H](O)[C@H]2O)[C@H](O)[C@H]1O,C18H30O15,10,2,LIT_CHECKED
+P39,6-O-Benzylcellulose,CO[C@@H]1O[C@H](COCc3ccccc3)[C@@H](O[C@@H]2O[C@H](COCc3ccccc3)[C@@H](OC)[C@H](O)[C@H]2O)[C@H](O)[C@H]1O,C28H38O11,10,2,LIT_CHECKED

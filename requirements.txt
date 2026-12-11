@@ -1,0 +1,24 @@
+# Core CPU evaluation, XGBoost baseline, table generation, and plotting (chi-ml env)
+numpy==2.4.6
+pandas==3.1.0
+scikit-learn==1.9.1
+xgboost==3.4.2
+scipy==1.17.1
+matplotlib==3.11.2
+jinja2==3.1.6
+
+# -----------------------------------------------------------------------------
+# Optional: Chemistry & openCOSMO-RS pipeline (see envs/chi-build.yml & envs/chi-cosmo.yml)
+# rdkit==2026.09.1
+# opencosmorspy==0.0.1
+
+# -----------------------------------------------------------------------------
+# Optional: GPU QLoRA fine-tuning & zero-shot LLM inference (llm/run_llm.py)
+# Tested on NVIDIA A100 80 GB with CUDA bf16
+# torch>=2.4.0
+# transformers>=4.46.0
+# peft>=0.13.0
+# bitsandbytes>=0.44.0
+# trl>=0.12.0
+# datasets>=3.0.0
+# accelerate>=1.0.0

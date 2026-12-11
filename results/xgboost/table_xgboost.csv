@@ -1,0 +1,77 @@
+scheme,model,metric,kind,mean,sd
+solvent,XGBClassifier,Acc,pooled_over_seeds,0.8401587301587302,0.0009912695235553281
+solvent,XGBClassifier,F1,pooled_over_seeds,0.7209662960915532,0.002819029832857397
+solvent,XGBClassifier,MCC,pooled_over_seeds,0.6237219149206689,0.0024719754675338137
+solvent,XGBClassifier,AUC,pooled_over_seeds,0.8588243790461944,0.003693592902904804
+solvent,XGBRegressor>=0.5,Acc,pooled_over_seeds,0.8104761904761905,0.008663526380314415
+solvent,XGBRegressor>=0.5,F1,pooled_over_seeds,0.68100322839169,0.010495495725762208
+solvent,XGBRegressor>=0.5,MCC,pooled_over_seeds,0.5535996780328243,0.01956598181158091
+solvent,XGBRegressor>=0.5,AUC,pooled_over_seeds,0.8491910620480944,0.0036771558813765764
+solvent,XGBRegressor(chi),MAE,pooled_over_seeds,0.5141135815649132,0.003759466965507952
+solvent,XGBRegressor(chi),R2,pooled_over_seeds,0.47163573700090833,0.013117535424711174
+solvent,Majority-class,Acc,pooled_over_seeds,0.6738095238095239,0.0
+solvent,Majority-class,F1,pooled_over_seeds,0.0,0.0
+solvent,Majority-class,MCC,pooled_over_seeds,0.0,0.0
+solvent,Majority-class,AUC,pooled_over_seeds,0.5,0.0
+solvent,Mean-chi,MAE,pooled_over_seeds,0.7251729948390184,0.0
+solvent,Mean-chi,R2,pooled_over_seeds,-0.014615980475730872,0.0
+solvent,XGBClassifier,Acc,fold_mean_sd,0.8423809523809525,0.08036199279896758
+solvent,XGBClassifier,F1,fold_mean_sd,0.7071114187032939,0.18637387928363172
+solvent,XGBClassifier,MCC,fold_mean_sd,0.6463202862166779,0.18527167971635153
+solvent,XGBClassifier,AUC,fold_mean_sd,0.8859358510952309,0.07590180249793729
+solvent,XGBRegressor>=0.5,Acc,fold_mean_sd,0.8147619047619047,0.07554413345702793
+solvent,XGBRegressor>=0.5,F1,fold_mean_sd,0.6575308215450878,0.1827668824598406
+solvent,XGBRegressor>=0.5,MCC,fold_mean_sd,0.5893081714982022,0.17353555473021118
+solvent,XGBRegressor>=0.5,AUC,fold_mean_sd,0.8787789191638129,0.05313191118594155
+solvent,XGBRegressor(chi),MAE,fold_mean_sd,0.5116084807554374,0.1740643018971241
+solvent,XGBRegressor(chi),R2,fold_mean_sd,0.495602306652186,0.13635727565044348
+solvent,XGBRegressor>=cut (cut=0.4),Acc,cutoff_sensitivity,0.7863492063492062,0.007443412119170375
+solvent,XGBRegressor>=cut (cut=0.4),F1,cutoff_sensitivity,0.6848087369009596,0.008378983199467649
+solvent,XGBRegressor>=cut (cut=0.4),MCC,cutoff_sensitivity,0.5282747637000763,0.01558966883270895
+solvent,Majority (cut=0.4),Acc,cutoff_sensitivity,0.6352380952380953,0.0
+solvent,XGBRegressor>=cut (cut=0.5),Acc,cutoff_sensitivity,0.8104761904761905,0.008663526380314415
+solvent,XGBRegressor>=cut (cut=0.5),F1,cutoff_sensitivity,0.68100322839169,0.010495495725762208
+solvent,XGBRegressor>=cut (cut=0.5),MCC,cutoff_sensitivity,0.5535996780328243,0.01956598181158091
+solvent,Majority (cut=0.5),Acc,cutoff_sensitivity,0.6738095238095239,0.0
+solvent,XGBRegressor>=cut (cut=0.6),Acc,cutoff_sensitivity,0.828095238095238,0.005150787536377128
+solvent,XGBRegressor>=cut (cut=0.6),F1,cutoff_sensitivity,0.6715470927982428,0.007661740680791184
+solvent,XGBRegressor>=cut (cut=0.6),MCC,cutoff_sensitivity,0.5622940741141503,0.012431639817913467
+solvent,Majority (cut=0.6),Acc,cutoff_sensitivity,0.7114285714285714,0.0
+polymer,XGBClassifier,Acc,pooled_over_seeds,0.9176190476190476,0.0014285714285713902
+polymer,XGBClassifier,F1,pooled_over_seeds,0.8706713278221793,0.0021499008897372086
+polymer,XGBClassifier,MCC,pooled_over_seeds,0.8107934506269542,0.0032534642207333133
+polymer,XGBClassifier,AUC,pooled_over_seeds,0.9601042015939748,0.0018499360476511443
+polymer,XGBRegressor>=0.5,Acc,pooled_over_seeds,0.9177777777777778,0.004863985220966544
+polymer,XGBRegressor>=0.5,F1,pooled_over_seeds,0.8728421611695826,0.007761435886588089
+polymer,XGBRegressor>=0.5,MCC,pooled_over_seeds,0.8121676411840592,0.011269255404587708
+polymer,XGBRegressor>=0.5,AUC,pooled_over_seeds,0.9692443664938571,0.0007041678519699628
+polymer,XGBRegressor(chi),MAE,pooled_over_seeds,0.26630626723355233,0.0026018941681800177
+polymer,XGBRegressor(chi),R2,pooled_over_seeds,0.8118238647757242,0.0012755914472221952
+polymer,Majority-class,Acc,pooled_over_seeds,0.6738095238095239,0.0
+polymer,Majority-class,F1,pooled_over_seeds,0.0,0.0
+polymer,Majority-class,MCC,pooled_over_seeds,0.0,0.0
+polymer,Majority-class,AUC,pooled_over_seeds,0.5,0.0
+polymer,Mean-chi,MAE,pooled_over_seeds,0.7242896587682751,0.0
+polymer,Mean-chi,R2,pooled_over_seeds,-0.0029965467374186705,0.0
+polymer,XGBClassifier,Acc,fold_mean_sd,0.9190476190476191,0.026779099712385693
+polymer,XGBClassifier,F1,fold_mean_sd,0.871856688605242,0.04667807253262153
+polymer,XGBClassifier,MCC,fold_mean_sd,0.8152806548309608,0.06457249817876744
+polymer,XGBClassifier,AUC,fold_mean_sd,0.962280793005287,0.027695881336394744
+polymer,XGBRegressor>=0.5,Acc,fold_mean_sd,0.9190476190476191,0.027510047638788906
+polymer,XGBRegressor>=0.5,F1,fold_mean_sd,0.8740070905386,0.04615256415224896
+polymer,XGBRegressor>=0.5,MCC,fold_mean_sd,0.8169639579875152,0.06667842062656465
+polymer,XGBRegressor>=0.5,AUC,fold_mean_sd,0.9702363841336783,0.0161631723828836
+polymer,XGBRegressor(chi),MAE,fold_mean_sd,0.26397920483054294,0.0865591372336037
+polymer,XGBRegressor(chi),R2,fold_mean_sd,0.8332693003290826,0.09392724378303366
+polymer,XGBRegressor>=cut (cut=0.4),Acc,cutoff_sensitivity,0.9326984126984126,0.003444846732414387
+polymer,XGBRegressor>=cut (cut=0.4),F1,cutoff_sensitivity,0.9074106482261849,0.005079708905479025
+polymer,XGBRegressor>=cut (cut=0.4),MCC,cutoff_sensitivity,0.8545741349930158,0.007647021411846685
+polymer,Majority (cut=0.4),Acc,cutoff_sensitivity,0.6352380952380953,0.0
+polymer,XGBRegressor>=cut (cut=0.5),Acc,cutoff_sensitivity,0.9177777777777778,0.004863985220966544
+polymer,XGBRegressor>=cut (cut=0.5),F1,cutoff_sensitivity,0.8728421611695826,0.007761435886588089
+polymer,XGBRegressor>=cut (cut=0.5),MCC,cutoff_sensitivity,0.8121676411840592,0.011269255404587708
+polymer,Majority (cut=0.5),Acc,cutoff_sensitivity,0.6738095238095239,0.0
+polymer,XGBRegressor>=cut (cut=0.6),Acc,cutoff_sensitivity,0.9223809523809523,0.0017169291787924067
+polymer,XGBRegressor>=cut (cut=0.6),F1,cutoff_sensitivity,0.8632887146338311,0.003298632569385291
+polymer,XGBRegressor>=cut (cut=0.6),MCC,cutoff_sensitivity,0.8093347501985146,0.0043910514064073244
+polymer,Majority (cut=0.6),Acc,cutoff_sensitivity,0.7114285714285714,0.0

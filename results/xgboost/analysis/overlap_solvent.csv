@@ -1,0 +1,3 @@
+split,llm,both_wrong,only_llm_wrong,only_xgb_wrong,neither
+solvent,qwen7b,234,136,97,1633
+solvent,qwen32b,258,142,73,1627

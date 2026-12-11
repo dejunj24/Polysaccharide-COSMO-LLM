@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.pyc
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Local re-run outputs (see README)
+runs/
+logs/
+
+# Model checkpoints & LoRA adapter weights
+.ckpt/
+ckpt/
+adapter_fold*/
+*.safetensors
+*.partial.json
+
+# Quantum chemistry / CREST / ORCA intermediates
+*.densities
+*.gbw
+*.trj
+*.orcacosmo
+sens_orca_*/
+orca_runs/
+polymers/
+scratch/
+diag_orca_*/
+
+# Archives & manuscript working files
+*.zip
+*.tar.gz
+*.docx
+*.pdf
+*.tif
+*.tiff
+*.prism
+*.pptx

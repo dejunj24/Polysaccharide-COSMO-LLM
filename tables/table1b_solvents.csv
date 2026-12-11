@@ -1,0 +1,36 @@
+solvent_name,cls,inc_all
+water,protic,100.0
+heptane,apolar,100.0
+hexane,apolar,98.33333333333333
+cyclohexane,apolar,96.66666666666667
+carbon tetrachloride,halogenated,90.0
+formamide,protic,86.66666666666667
+toluene,aromatic,66.66666666666666
+chlorobenzene,halogenated,61.66666666666667
+anisole,aromatic,58.333333333333336
+benzene,aromatic,56.666666666666664
+diethyl ether,ether_ester,50.0
+"1,2-dichloroethane",halogenated,38.333333333333336
+nitromethane,polar_aprotic,35.0
+ethylene glycol,protic,33.33333333333333
+methanol,protic,30.0
+ethanol,protic,25.0
+1-butanol,protic,25.0
+2-propanol,protic,20.0
+1-propanol,protic,20.0
+acetonitrile,polar_aprotic,18.333333333333332
+acetic acid,protic,8.333333333333332
+ethyl acetate,ether_ester,6.666666666666667
+tetrahydrofuran,ether_ester,6.666666666666667
+formic acid,protic,5.0
+chloroform,halogenated,5.0
+"1,4-dioxane",ether_ester,0.0
+"N,N-dimethylformamide",polar_aprotic,0.0
+dichloromethane,halogenated,0.0
+"N,N-dimethylacetamide",polar_aprotic,0.0
+N-methyl-2-pyrrolidone,polar_aprotic,0.0
+acetone,polar_aprotic,0.0
+dimethyl sulfoxide,polar_aprotic,0.0
+methyl acetate,ether_ester,0.0
+methyl ethyl ketone,polar_aprotic,0.0
+pyridine,polar_aprotic,0.0
