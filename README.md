@@ -6,7 +6,7 @@
 
 ## Overview
 
-This repository accompanies the manuscript **"From 1B to 32B Parameters: Benchmarking Fine-Tuned Open-Source LLMs as COSMO-RS Surrogates for Polysaccharide-Solvent Compatibility"** (submitted to *Journal of Chemical Information and Modeling*).
+This repository provides the benchmark dataset, code, and reproducible evaluation pipeline for studying fine-tuned open-source LLMs as COSMO-RS surrogates for polysaccharide–solvent compatibility.
 
 We evaluate whether 4-bit QLoRA fine-tuned open-source large language models (`TinyLlama-1.1B`, `Qwen2.5-7B`, and `Qwen2.5-32B`) can serve as surrogates for quantum-chemistry-derived COSMO-RS Flory–Huggins interaction parameters ($\chi$) across **15 capped polysaccharide dimers × 35 solvents × 4 temperatures (2,100 rows)** under strict **5-fold leave-polymer-out** and **5-fold leave-solvent-out** cross-validation, benchmarked against a 3-seed **XGBoost** baseline trained on chiral Morgan fingerprints and RDKit descriptors.
 
