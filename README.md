@@ -1,5 +1,7 @@
 # From 1B to 32B Parameters: Benchmarking Fine-Tuned Open-Source LLMs as COSMO-RS Surrogates for Polysaccharide-Solvent Compatibility
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25094870.svg)](https://doi.org/10.5281/zenodo.25094870)
+
 ![Workflow](figures/fig1_workflow.png)
 
 ## Overview
@@ -158,12 +160,15 @@ This project is licensed under the **Creative Commons Attribution 4.0 Internatio
 
 ## Citation
 
+Archived code & dataset (v1.0.0): [https://doi.org/10.5281/zenodo.25094870](https://doi.org/10.5281/zenodo.25094870)
+
 ```bibtex
 @article{polysaccharide_cosmo_llm_2026,
   title   = {From 1B to 32B Parameters: Benchmarking Fine-Tuned Open-Source LLMs as COSMO-RS Surrogates for Polysaccharide-Solvent Compatibility},
   author  = {Jiang, Dejun and Choi, Youngjin},
   journal = {Journal of Chemical Information and Modeling},
   year    = {2026},
+  doi     = {10.5281/zenodo.25094870},
   note    = {Manuscript submitted for publication}
 }
 ```
