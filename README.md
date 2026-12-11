@@ -152,23 +152,26 @@ The scripts in `scripts/cosmo_pipeline/` are run from the repository root. They 
 
 ## Authors
 
-Dejun Jiang (First Author), Youngjin Choi (Corresponding Author).
+Dejun Jiang, Youngjin Choi *(corresponding author)*, et al. *(full author list to be updated upon manuscript submission)*
 
 ## License
 
-This project is licensed under the **Creative Commons Attribution 4.0 International (CC BY 4.0)** License — see [`LICENSE`](LICENSE) for details.
+This project is licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) License — see [LICENSE](LICENSE) for details.
 
 ## Citation
 
-Archived code & dataset (v1.0.0): [https://doi.org/10.5281/zenodo.25094870](https://doi.org/10.5281/zenodo.25094870)
+If you use this benchmark dataset or code, please cite the archived repository (v1.0.0):
 
 ```bibtex
-@article{polysaccharide_cosmo_llm_2026,
-  title   = {From 1B to 32B Parameters: Benchmarking Fine-Tuned Open-Source LLMs as COSMO-RS Surrogates for Polysaccharide-Solvent Compatibility},
-  author  = {Jiang, Dejun and Choi, Youngjin},
-  journal = {Journal of Chemical Information and Modeling},
-  year    = {2026},
-  doi     = {10.5281/zenodo.25094870},
-  note    = {Manuscript submitted for publication}
+@software{jiang_2026_polysaccharide_cosmo_llm,
+  author    = {Jiang, Dejun and Choi, Youngjin},
+  title     = {{Polysaccharide-COSMO-LLM}: Open-Source LLMs as COSMO-RS Surrogates for Polysaccharide-Solvent Compatibility},
+  year      = {2026},
+  publisher = {Zenodo},
+  version   = {v1.0.0},
+  doi       = {10.5281/zenodo.25094870},
+  url       = {https://doi.org/10.5281/zenodo.25094870}
 }
 ```
+
+*An accompanying manuscript is currently in preparation; full article citation details will be added here upon publication.*
