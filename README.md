@@ -1,4 +1,4 @@
-# From 1B to 32B Parameters: Benchmarking Fine-Tuned Open-Source LLMs as COSMO-RS Surrogates for Polysaccharide-Solvent Compatibility
+# Polysaccharide-COSMO-LLM: Open-Source LLMs as COSMO-RS Surrogates for Polysaccharide-Solvent Compatibility
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25094870.svg)](https://doi.org/10.5281/zenodo.25094870)
 
