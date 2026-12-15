@@ -1,6 +1,7 @@
-"""Single-command evaluation script to reproduce all manuscript analyses and tables."""
+"""Single-command evaluation script to reproduce all manuscript analyses and tables (v1.0.1)."""
 import argparse
 import os
+import subprocess
 import sys
 import pandas as pd
 
@@ -24,6 +25,9 @@ def main():
     ap.add_argument('--tables_dir', default='tables')
     ap.add_argument('--latex', action='store_true', help='Also emit .tex files in tables_dir')
     ap.add_argument('--quiet', action='store_true', help='Suppress detailed intermediate tables')
+    ap.add_argument('--revision_dir', default='results/revision_v4')
+    ap.add_argument('--skip_revision', action='store_true',
+                    help='Skip the v1.0.1 revision analyses (SI Tables S4-S8)')
     args = ap.parse_args()
 
     verbose = not args.quiet
@@ -57,6 +61,11 @@ def main():
     print(f'Table 3b (segments): {len(t3b)} rows, missing cells = {int(t3b.isna().sum().sum())}')
     print(f'Table 4a (SMILES -> Name prompt transfer): {len(t4a)} rows')
     print(f'Table 4b (cutoff sensitivity 0.4/0.5/0.6): {len(t4b)} rows')
+    if not args.skip_revision:
+        subprocess.run([sys.executable, os.path.join(REPO_ROOT, 'scripts', 'revision_analysis.py'),
+                        '--data_dir', args.data_dir, '--llm_dir', args.llm_dir, '--xgb_dir', args.xgb_dir,
+                        '--out_dir', args.revision_dir], check=True)
+        print(f'Revision analyses (SI Tables S4-S8): {args.revision_dir}/')
     print('All manuscript tables reproduced and verified successfully.')
 
 

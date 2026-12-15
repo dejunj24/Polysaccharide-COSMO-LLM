@@ -1,0 +1,3 @@
+comparison,n,pearson_r,spearman_rho,mean_diff,sd_diff,incompat_frac_residual,incompat_frac_other,label_agreement,n_flips,flips_incompat_to_compat,flips_compat_to_incompat
+total masked ln gamma (residual + combinatorial),2100,0.970329724145948,0.9527897916918866,-0.5549692218259926,0.25428901637744256,0.3261904761904762,0.1661904761904762,0.84,336,336,0
+residual chi without end-cap masking,2100,0.9760533069583932,0.974586508004715,-0.022842022867303753,0.23290967598511203,0.3261904761904762,0.3157142857142857,0.9266666666666666,154,88,66

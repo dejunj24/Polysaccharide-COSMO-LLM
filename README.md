@@ -13,7 +13,8 @@ We evaluate whether 4-bit QLoRA fine-tuned open-source large language models (`T
 ### Key Findings
 - **Leave-Polymer-Out Generalization:** `Qwen2.5-32B` (QLoRA, SMILES prompts) scales cleanly from 1.1B → 7B → 32B and statistically ties the 3-seed XGBoost baseline (Acc `0.914` vs `0.918`, 95% cluster bootstrap diff `-0.005 [-0.033, +0.023]`; MAE `0.291` vs `0.266`, diff `+0.027 [-0.025, +0.092]`).
 - **Leave-Solvent-Out Generalization:** No LLM outperforms XGBoost in classification accuracy (`0.810–0.824` vs `0.840`), though `Qwen2.5-32B` achieves a statistically significant reduction in continuous $\chi$ error (MAE `0.420` vs `0.514`, 95% cluster bootstrap diff `-0.092 [-0.169, -0.014]`).
-- **Discrete $\chi$ Prediction & Prompt Transfer:** Parity inspection shows `Qwen2.5-32B` predicts $\chi$ in quantized levels reused from training values, and testing SMILES-trained adapters on common-name prompts yields an accuracy drop of `0.016–0.103`.
+- **Discrete $\chi$ Prediction & Prompt Transfer:** `Qwen2.5-32B` predicts $\chi$ in a limited set of levels (245–268 distinct values vs. 1,470 true values), but it does not simply copy the $\chi$ of a neighbouring training solvent (exact match with training values 46–55% vs. 44–49% for the continuous XGBoost ensemble). Testing SMILES-trained adapters on common-name prompts yields an accuracy drop of `0.016–0.103`.
+- **Shared Failure Modes:** In leave-solvent-out, 220 rows are wrong for XGBoost, Qwen2.5-7B and Qwen2.5-32B at the same time, 2.8× more than expected even when each solvent keeps its own error rate (permutation test, p < 0.001). The $\chi$ residuals of XGBoost and the Qwen models are strongly correlated (Pearson R = 0.84–0.89), and averaging the two does not beat the better single model.
 - **Quantum-Chemical Ground Truth:** Reference $\chi$ values are `openCOSMO-RS` (`openCOSMO-RS24a`) predictions at infinite dilution ($x_s = 10^{-6}$) for amorphous capped polysaccharide dimers using Boltzmann-weighted GFN2-xTB/ORCA (`BP86/def2-TZVPD + CPCM`) conformers with end-caps masked; no experimental solubility measurements are included.
 
 ---
@@ -48,18 +49,23 @@ Polysaccharide-COSMO-LLM/
 │   ├── master_smiles_frozen.csv  # Frozen 15-polymer SMILES reference (+ .sha256)
 │   ├── build_solvents_main.csv   # Solvent SMILES & GFN2 energies
 │   └── chi_prod/                 # Per-polymer openCOSMO-RS output CSVs (15 files)
+├── CHANGELOG.md
 ├── results/
 │   ├── llm/                      # Zero-shot & 5-fold OOF LLM predictions + summary/
-│   └── xgboost/                  # 3-seed XGBoost OOF predictions, table_xgboost.csv, analysis/
+│   ├── xgboost/                  # 3-seed XGBoost OOF predictions, table_xgboost.csv, analysis/
+│   └── revision_v4/              # v1.0.1 analyses behind SI Tables S4–S8 (see below)
 ├── tables/                       # Frozen manuscript CSV tables (Tables 1a–4b)
-├── figures/                      # Publication figures (fig1_workflow.png .. fig4_parity.png)
+├── figures/                      # Publication figures (fig1_workflow.png .. fig4_parity.png, figS1_chi_vs_total.png)
 ├── scripts/
 │   ├── cosmo_pipeline/           # Conformer generation, CREST/ORCA, openCOSMO-RS & dataset assembly
 │   ├── run_main_xgboost.py       # 5-fold 3-seed XGBoost classifier & regressor baseline
 │   ├── analyze_llm_vs_xgb.py     # Pooled OOF metrics, overlap & 2,000-rep cluster bootstrap
 │   ├── make_tables.py            # Manuscript CSV/LaTeX table generator
 │   ├── plot_figures.py           # Generates fig2_heatmap.png, fig3_accuracy.png, fig4_parity.png
-│   └── make_fig1_v2.py           # Generates fig1_workflow.png
+│   ├── make_fig1_v2.py           # Generates fig1_workflow.png
+│   ├── revision_analysis.py      # v1.0.1: chi definitions, discrete outputs, shared-error permutation test, residual correlation
+│   ├── plot_figure_s1.py         # v1.0.1: Figure S1
+│   └── time_xgboost.py           # v1.0.1: XGBoost timing for the cost table (Table S8)
 ├── llm/
 │   ├── run_llm.py                # Standalone CLI for zero-shot & QLoRA fine-tuning
 │   └── 20261106Poly.ipynb        # Reference Colab notebook
@@ -125,6 +131,40 @@ The scripts in `scripts/cosmo_pipeline/` are run from the repository root. They 
 
 ---
 
+### 5. Additional Analyses for the Manuscript Revision (v1.0.1, CPU)
+
+```bash
+python scripts/revision_analysis.py      # writes results/revision_v4/*.csv (Tables S4–S8), ~1 min
+python scripts/plot_figure_s1.py         # writes figures/figS1_chi_vs_total.png
+python scripts/time_xgboost.py --n_jobs 4   # optional: times the 30 XGBoost fits (47 s on 4 cores)
+```
+
+`python evaluate.py` also runs `revision_analysis.py` at the end (use `--skip_revision` to skip it).
+
+| Output (`results/revision_v4/`) | Content | SI |
+|---|---|---|
+| `item1_chi_vs_total.csv`, `item1_by_solvent_class.csv`, `item1_by_solvent.csv`, `item1_water_P03_P30_P33.csv` | Masked residual $\chi$ vs. total masked ln γ (incl. combinatorial term) and vs. unmasked residual $\chi$; changed labels | Table S4, Figure S1 |
+| `item4_exact_match.csv` | Distinct predicted $\chi$ values and exact match with training-set $\chi$ | Table S5 |
+| `item5_shared_errors.csv` | Permutation test (10,000 reps) of rows wrong for all three models; pairwise φ | Table S6 |
+| `item6_residual_correlation.csv` | Residual correlation XGBoost vs. Qwen; MAE of a simple average (cluster bootstrap CI) | Table S7 |
+| `item6_llm_train_runtime.csv` | QLoRA training time per fold from the trainer logs | Table S8 |
+
+### 6. Fine-Tuned LoRA Adapters
+
+The 10 `Qwen2.5-32B` QLoRA adapters (5 folds × 2 splits, seed 42; `adapter_model.safetensors`, 268.6 MB each, about 2.7 GB in total) are too large for GitHub and are archived only in the Zenodo record (`qwen32b_adapters_polymer.zip`, `qwen32b_adapters_solvent.zip`). Load one with `peft`:
+
+```python
+from peft import PeftModel
+from transformers import AutoModelForCausalLM, BitsAndBytesConfig
+base = AutoModelForCausalLM.from_pretrained("Qwen/Qwen2.5-32B-Instruct", device_map="auto",
+                                            quantization_config=BitsAndBytesConfig(load_in_4bit=True))
+model = PeftModel.from_pretrained(base, "qwen32b/seed42/solvent/adapter_fold1")
+```
+
+The `TinyLlama-1.1B` and `Qwen2.5-7B` adapters were not kept; they can be retrained with `llm/run_llm.py` (about 5 and 6 min per fold on an A100).
+
+---
+
 ## Main Results (Table 2: Pooled Out-of-Fold Benchmark)
 
 *Majority-class baseline accuracy = `0.674` (1,415 / 2,100 compatible). LLM runs use seed 42; XGBoost values are 3-seed means (`42, 123, 999`).*
@@ -160,7 +200,7 @@ This project is licensed under the Creative Commons Attribution 4.0 Internationa
 
 ## Citation
 
-If you use this benchmark dataset or code, please cite the archived repository (v1.0.0):
+If you use this benchmark dataset or code, please cite the archived repository (current version v1.0.1; see [CHANGELOG.md](CHANGELOG.md)):
 
 ```bibtex
 @software{jiang_2026_polysaccharide_cosmo_llm,
@@ -168,7 +208,7 @@ If you use this benchmark dataset or code, please cite the archived repository (
   title     = {{Polysaccharide-COSMO-LLM}: Open-Source LLMs as COSMO-RS Surrogates for Polysaccharide-Solvent Compatibility},
   year      = {2026},
   publisher = {Zenodo},
-  version   = {v1.0.0},
+  version   = {v1.0.1},
   doi       = {10.5281/zenodo.25094870},
   url       = {https://doi.org/10.5281/zenodo.25094870}
 }
