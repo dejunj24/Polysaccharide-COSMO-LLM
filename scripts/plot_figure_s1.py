@@ -1,4 +1,4 @@
-"""Figure S1: masked residual chi vs total masked ln gamma and vs unmasked residual chi.
+"""Extra parity plot (not in the paper; numbers in SI Table S4): masked residual chi vs total masked ln gamma and vs unmasked residual chi.
 usage (from repo root): python scripts/plot_figure_s1.py [data/main_dataset_2100.csv] [figures/figS1_chi_vs_total.png]"""
 import sys, pandas as pd, matplotlib
 matplotlib.use('Agg'); import matplotlib.pyplot as plt

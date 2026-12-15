@@ -1,4 +1,4 @@
-"""Times the XGBoost baseline (30 fits: 2 splits x 5 folds x 3 seeds, classifier + regressor) for Table S8.
+"""Times the XGBoost baseline (30 fits: 2 splits x 5 folds x 3 seeds, classifier + regressor) for Table 5.
 usage (from repo root): python scripts/time_xgboost.py [data/main_features.csv] [--n_jobs 4]"""
 import sys, time, numpy as np, pandas as pd
 from xgboost import XGBClassifier, XGBRegressor

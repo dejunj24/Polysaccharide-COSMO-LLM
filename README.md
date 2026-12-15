@@ -1,7 +1,6 @@
 # Polysaccharide-COSMO-LLM: Open-Source LLMs as COSMO-RS Surrogates for Polysaccharide-Solvent Compatibility
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25228194.svg)](https://doi.org/10.5281/zenodo.25228194)
-
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25228194-blue)](https://doi.org/10.5281/zenodo.25228194)
 
 ![Workflow](figures/fig1_workflow.png)
 
@@ -54,9 +53,9 @@ Polysaccharide-COSMO-LLM/
 ├── results/
 │   ├── llm/                      # Zero-shot & 5-fold OOF LLM predictions + summary/
 │   ├── xgboost/                  # 3-seed XGBoost OOF predictions, table_xgboost.csv, analysis/
-│   └── revision_v4/              # v1.0.1 analyses behind SI Tables S4–S8 (see below)
+│   └── revision_v4/              # v1.0.1 revision analyses (SI Table S4, main Table 5; see below)
 ├── tables/                       # Frozen manuscript CSV tables (Tables 1a–4b)
-├── figures/                      # Publication figures (fig1_workflow.png .. fig4_parity.png, figS1_chi_vs_total.png)
+├── figures/                      # Publication figures (fig1_workflow.png .. fig4_parity.png; figS1_chi_vs_total.png is an extra plot)
 ├── scripts/
 │   ├── cosmo_pipeline/           # Conformer generation, CREST/ORCA, openCOSMO-RS & dataset assembly
 │   ├── run_main_xgboost.py       # 5-fold 3-seed XGBoost classifier & regressor baseline
@@ -65,8 +64,8 @@ Polysaccharide-COSMO-LLM/
 │   ├── plot_figures.py           # Generates fig2_heatmap.png, fig3_accuracy.png, fig4_parity.png
 │   ├── make_fig1_v2.py           # Generates fig1_workflow.png
 │   ├── revision_analysis.py      # v1.0.1: chi definitions, discrete outputs, shared-error permutation test, residual correlation
-│   ├── plot_figure_s1.py         # v1.0.1: Figure S1
-│   └── time_xgboost.py           # v1.0.1: XGBoost timing for the cost table (Table S8)
+│   ├── plot_figure_s1.py         # v1.0.1: extra parity plot of the χ definitions (not in the paper)
+│   └── time_xgboost.py           # v1.0.1: XGBoost timing for the cost table (Table 5)
 ├── llm/
 │   ├── run_llm.py                # Standalone CLI for zero-shot & QLoRA fine-tuning
 │   └── 20261106Poly.ipynb        # Reference Colab notebook
@@ -135,7 +134,7 @@ The scripts in `scripts/cosmo_pipeline/` are run from the repository root. They 
 ### 5. Additional Analyses for the Manuscript Revision (v1.0.1, CPU)
 
 ```bash
-python scripts/revision_analysis.py      # writes results/revision_v4/*.csv (Tables S4–S8), ~1 min
+python scripts/revision_analysis.py      # writes results/revision_v4/*.csv (Table S4, Table 5 and Sections 3.3–3.6), ~1 min
 python scripts/plot_figure_s1.py         # writes figures/figS1_chi_vs_total.png
 python scripts/time_xgboost.py --n_jobs 4   # optional: times the 30 XGBoost fits (47 s on 4 cores)
 ```
@@ -144,15 +143,15 @@ python scripts/time_xgboost.py --n_jobs 4   # optional: times the 30 XGBoost fit
 
 | Output (`results/revision_v4/`) | Content | SI |
 |---|---|---|
-| `item1_chi_vs_total.csv`, `item1_by_solvent_class.csv`, `item1_by_solvent.csv`, `item1_water_P03_P30_P33.csv` | Masked residual $\chi$ vs. total masked ln γ (incl. combinatorial term) and vs. unmasked residual $\chi$; changed labels | Table S4, Figure S1 |
-| `item4_exact_match.csv` | Distinct predicted $\chi$ values and exact match with training-set $\chi$ | Table S5 |
-| `item5_shared_errors.csv` | Permutation test (10,000 reps) of rows wrong for all three models; pairwise φ | Table S6 |
-| `item6_residual_correlation.csv` | Residual correlation XGBoost vs. Qwen; MAE of a simple average (cluster bootstrap CI) | Table S7 |
-| `item6_llm_train_runtime.csv` | QLoRA training time per fold from the trainer logs | Table S8 |
+| `item1_chi_vs_total.csv`, `item1_by_solvent_class.csv`, `item1_by_solvent.csv`, `item1_water_P03_P30_P33.csv` | Masked residual $\chi$ vs. total masked ln γ (incl. combinatorial term) and vs. unmasked residual $\chi$; changed labels | Table S4 |
+| `item4_exact_match.csv` | Distinct predicted $\chi$ values and exact match with training-set $\chi$ | Section 3.3 (text) |
+| `item5_shared_errors.csv` | Permutation test (10,000 reps) of rows wrong for all three models; pairwise φ | Section 3.4 (text) |
+| `item6_residual_correlation.csv` | Residual correlation XGBoost vs. Qwen; MAE of a simple average (cluster bootstrap CI) | Section 3.6 (text) |
+| `item6_llm_train_runtime.csv` | QLoRA training time per fold from the trainer logs | Table 5 |
 
 ### 6. Fine-Tuned LoRA Adapters
 
-The 10 `Qwen2.5-32B` QLoRA adapters (5 folds × 2 splits, seed 42; `adapter_model.safetensors`, 268.6 MB each, about 2.7 GB in total) are too large for GitHub and are archived only in the Zenodo record (`qwen32b_adapters_polymer.zip`, `qwen32b_adapters_solvent.zip`). Load one with `peft`:
+The 10 `Qwen2.5-32B` QLoRA adapters (5 folds × 2 splits, seed 42; `adapter_model.safetensors`, 268.6 MB each, about 2.7 GB in total) are too large for GitHub and are not included in this repository or the Zenodo record. They are available from the corresponding author on reasonable request. Load one with `peft`:
 
 ```python
 from peft import PeftModel

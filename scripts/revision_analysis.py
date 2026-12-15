@@ -1,9 +1,9 @@
-"""Additional analyses for the manuscript revision (v1.0.1): Tables S4-S8.
+"""Additional analyses for the manuscript revision (v1.0.1): SI Table S4, main Table 5, and the numbers in Sections 3.3-3.6.
 
-  item 1  masked residual chi vs total masked ln gamma / unmasked residual chi  (Table S4, Figure S1)
-  item 4  number of distinct predicted chi values and exact match with training-set chi  (Table S5)
-  item 5  permutation test of rows predicted wrongly by XGBoost + Qwen2.5-7B + Qwen2.5-32B  (Table S6)
-  item 6  residual correlation and simple averaging of XGBoost and Qwen models, LLM training time  (Tables S7, S8)
+  item 1  masked residual chi vs total masked ln gamma / unmasked residual chi  (SI Table S4)
+  item 4  number of distinct predicted chi values and exact match with training-set chi  (Section 3.3)
+  item 5  permutation test of rows predicted wrongly by XGBoost + Qwen2.5-7B + Qwen2.5-32B  (Section 3.4)
+  item 6  residual correlation and simple averaging of XGBoost and Qwen models, LLM training time  (Section 3.6, Table 5)
 
 Reads only the frozen outputs in data/, results/llm/ and results/xgboost/. No model is retrained.
 

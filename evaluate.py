@@ -27,7 +27,7 @@ def main():
     ap.add_argument('--quiet', action='store_true', help='Suppress detailed intermediate tables')
     ap.add_argument('--revision_dir', default='results/revision_v4')
     ap.add_argument('--skip_revision', action='store_true',
-                    help='Skip the v1.0.1 revision analyses (SI Tables S4-S8)')
+                    help='Skip the v1.0.1 revision analyses (SI Table S4, Table 5)')
     args = ap.parse_args()
 
     verbose = not args.quiet
@@ -65,7 +65,7 @@ def main():
         subprocess.run([sys.executable, os.path.join(REPO_ROOT, 'scripts', 'revision_analysis.py'),
                         '--data_dir', args.data_dir, '--llm_dir', args.llm_dir, '--xgb_dir', args.xgb_dir,
                         '--out_dir', args.revision_dir], check=True)
-        print(f'Revision analyses (SI Tables S4-S8): {args.revision_dir}/')
+        print(f'Revision analyses (SI Table S4, Table 5): {args.revision_dir}/')
     print('All manuscript tables reproduced and verified successfully.')
 
 
