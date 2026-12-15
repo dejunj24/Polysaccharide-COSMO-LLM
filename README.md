@@ -1,6 +1,6 @@
 # Polysaccharide-COSMO-LLM: Open-Source LLMs as COSMO-RS Surrogates for Polysaccharide-Solvent Compatibility
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25094870.svg)](https://doi.org/10.5281/zenodo.25094870)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25228194.svg)](https://doi.org/10.5281/zenodo.25228194)
 
 
 ![Workflow](figures/fig1_workflow.png)
@@ -210,8 +210,8 @@ If you use this benchmark dataset or code, please cite the archived repository (
   year      = {2026},
   publisher = {Zenodo},
   version   = {v1.0.1},
-  doi       = {10.5281/zenodo.25094870},
-  url       = {https://doi.org/10.5281/zenodo.25094870}
+  doi       = {10.5281/zenodo.25228194},
+  url       = {https://doi.org/10.5281/zenodo.25228194}
 }
 ```
 
